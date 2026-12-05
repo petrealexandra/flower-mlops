@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project specific ---
+# macOS / PyCharm
+.DS_Store
+.idea/
+
+# Raw download (re-created by `python -m flower.data`)
+data/raw/
+
+# Experiment tracking and Hydra outputs
+mlruns/
+mlflow.db
+outputs/
+multirun/
