@@ -6,7 +6,6 @@ scikit-learn
 matplotlib
 seaborn
 hydra-core
-hydra-optuna-sweeper
 optuna
 mlflow
 dvc

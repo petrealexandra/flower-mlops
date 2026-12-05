@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/flower-mlops.iml" filepath="$PROJECT_DIR$/.idea/flower-mlops.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/flower.iml" filepath="$PROJECT_DIR$/.idea/flower.iml" />
     </modules>
   </component>
 </project>

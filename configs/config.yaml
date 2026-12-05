@@ -1,0 +1,22 @@
+seed: 123
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  model_dir: models
+
+data:
+  url: https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
+  dataset_name: flower_photos
+  image_size: 180
+  batch_size: 32
+  val_fraction: 0.15
+  test_fraction: 0.15
+
+augmentation:
+  copies_per_image: 5
+  flip: horizontal
+  rotation: 0.2
+  zoom: 0.2
+  brightness: 0.2
+  contrast: 0.2
