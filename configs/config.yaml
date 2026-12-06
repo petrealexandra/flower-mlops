@@ -1,22 +1,54 @@
-seed: 123
+defaults:
+  - _self_
+  - experiment: null
 
-paths:
+seed: 123 # Random seed for reproducibility.
+run_name: baseline # Name of the MLflow run.
+
+paths: # Save paths for raw data, processed data, and models.
   raw_dir: data/raw
   processed_dir: data/processed
   model_dir: models
+  report_dir: reports # Confusion matrix, training curves and classification report.
+  dvc_file: data/processed.dvc # Logged to MLflow to record the data version.
 
-data:
+data: # Data configuration.
   url: https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
   dataset_name: flower_photos
-  image_size: 180
-  batch_size: 32
-  val_fraction: 0.15
-  test_fraction: 0.15
+  image_size: 180 # Resize images to 180x180 pixels.
+  batch_size: 32 # Batch size for training and evaluation.
+  val_fraction: 0.15 # Fraction of the dataset to use for validation.
+  test_fraction: 0.15 # Fraction of the dataset to use for testing.
 
-augmentation:
-  copies_per_image: 5
+augmentation: # Data augmentation configuration.
+  copies_per_image: 5 # Augmented copies per training image.
   flip: horizontal
   rotation: 0.2
   zoom: 0.2
   brightness: 0.2
   contrast: 0.2
+
+model: # Model hyperparameters.
+  dense_units: 512 # Size of the hidden dense layer.
+  dropout: 0.3 # Dropout rate to reduce overfitting.
+  learning_rate: 0.001
+  fine_tune_layers: 0 # Number of backbone layers to unfreeze (0 = fully frozen).
+
+train: # Training configuration.
+  epochs: 10
+  early_stopping_patience: 3 # Stop if the monitored metric does not improve for this many epochs.
+  monitor: val_accuracy # Metric used for early stopping.
+
+mlflow: # Experiment tracking.
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: flower-classifier
+
+tuning: # Optuna hyperparameter search.
+  n_trials: 10
+  epochs_per_trial: 5
+  best_config_path: configs/experiment/best.yaml # Written by the tuning run.
+  search_space:
+    learning_rate: [0.0001, 0.01] # Sampled on a log scale.
+    dropout: [0.2, 0.6]
+    dense_units: [128, 256, 512]
+    fine_tune_layers: [0, 10, 20, 30] # 0 = fully frozen backbone.
