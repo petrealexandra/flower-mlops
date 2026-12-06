@@ -1,0 +1,6 @@
+# @package _global_
+model:
+  learning_rate: 0.0007123650662955996
+  dropout: 0.5573556652468539
+  dense_units: 128
+  fine_tune_layers: 30
